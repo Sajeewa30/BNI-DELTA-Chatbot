@@ -739,6 +739,19 @@ export default function Chatbot({ config: userConfig }) {
         <div className="chat-shell">
           {/* Header */}
           <div className="chat-header">
+            <div className="brand-cluster">
+              {config.branding.logo ? (
+                <span className="brand-logo">
+                  <img src={config.branding.logo} alt={brandName} />
+                </span>
+              ) : (
+                <span className="brand-logo placeholder">{brandName.charAt(0)}</span>
+              )}
+              <div className="brand-text">
+                <p className="brand-name">{brandName}</p>
+                <p className="brand-meta">Ask us anything</p>
+              </div>
+            </div>
             <button
               className="close-button"
               aria-label="Close chat"
@@ -752,17 +765,6 @@ export default function Chatbot({ config: userConfig }) {
                 />
               </svg>
             </button>
-            <div className="brand-cluster">
-              {config.branding.logo ? (
-                <span className="brand-logo">
-                  <img src={config.branding.logo} alt={brandName} />
-                </span>
-              ) : (
-                <span className="brand-logo placeholder">{brandName.charAt(0)}</span>
-              )}
-              <p className="brand-name">{brandName}</p>
-            </div>
-            <div className="header-spacer"></div>
           </div>
 
           {/* Welcome Banner */}
@@ -1127,15 +1129,14 @@ export default function Chatbot({ config: userConfig }) {
 
         .brand-cluster {
           display: flex;
-          flex-direction: column;
           align-items: center;
-          gap: 8px;
+          gap: 12px;
         }
 
         .brand-logo {
-          width: 52px;
-          height: 52px;
-          border-radius: 10px;
+          width: 44px;
+          height: 44px;
+          border-radius: 8px;
           background: #fff;
           display: inline-flex;
           align-items: center;
@@ -1152,8 +1153,14 @@ export default function Chatbot({ config: userConfig }) {
         .brand-logo.placeholder {
           font-family: var(--font-montserrat, 'Montserrat', sans-serif);
           font-weight: 700;
-          font-size: 22px;
+          font-size: 20px;
           color: var(--primary);
+        }
+
+        .brand-text {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
         }
 
         .brand-name {
@@ -1164,9 +1171,10 @@ export default function Chatbot({ config: userConfig }) {
           color: #fff;
         }
 
-        .header-spacer {
-          width: 32px;
-          height: 32px;
+        .brand-meta {
+          margin: 0;
+          font-size: 12px;
+          color: rgba(255, 255, 255, 0.8);
         }
 
         .close-button {
